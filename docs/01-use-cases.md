@@ -1,6 +1,6 @@
 # Use case chính
 
-Tài liệu này đã liệt kê các use case mà nền tảng phải đáp ứng khi hoàn thành v1.0.0. Mỗi use case ghi version dự kiến hoạt động.
+Tài liệu này liệt kê các use case mà nền tảng phải đáp ứng khi hoàn thành v1.0.0. Mỗi use case ghi version dự kiến hoạt động.
 
 ## Tác nhân
 
