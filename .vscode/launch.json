@@ -1,0 +1,17 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Intel (FastAPI, :8000)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "uvicorn",
+      "args": ["app.main:app", "--port", "8000"],
+      "cwd": "${workspaceFolder}/services/intel",
+      "envFile": "${workspaceFolder}/.env",
+      "python": "${workspaceFolder}/services/intel/.venv/bin/python",
+      "windows": { "python": "${workspaceFolder}/services/intel/.venv/Scripts/python.exe" },
+      "jinja": true
+    }
+  ]
+}

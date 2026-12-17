@@ -1,0 +1,11 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "web: dev (:5173)", "type": "npm", "script": "dev", "path": "apps/web", "isBackground": true, "problemMatcher": [] },
+    { "label": "web: build", "type": "npm", "script": "build", "path": "apps/web", "problemMatcher": ["$tsc"] },
+    { "label": "docker: db + redis + intel (dev)", "type": "shell", "command": "docker compose -f docker-compose.yml -f docker-compose.dev.yml up db redis intel", "isBackground": true, "problemMatcher": [] },
+    { "label": "docker: db + redis (dev, intel chạy ngoài)", "type": "shell", "command": "docker compose -f docker-compose.yml -f docker-compose.dev.yml up db redis", "isBackground": true, "problemMatcher": [] },
+    { "label": "docker: full stack", "type": "shell", "command": "docker compose up --build", "isBackground": true, "problemMatcher": [] },
+    { "label": "intel: test", "type": "shell", "command": "${workspaceFolder}/services/intel/.venv/bin/python -m pytest -q", "windows": { "command": "${workspaceFolder}\\services\\intel\\.venv\\Scripts\\python.exe -m pytest -q" }, "options": { "cwd": "${workspaceFolder}/services/intel" }, "problemMatcher": [] }
+  ]
+}

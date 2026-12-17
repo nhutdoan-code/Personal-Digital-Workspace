@@ -1,0 +1,51 @@
+pdw:
+  version: "@project.version@"
+  intel:
+    url: ${INTEL_URL:http://localhost:8000}
+  auth:
+    # v0.1.5 unlock page. Set PDW_SECURE_COOKIE=true when the site is served over HTTPS.
+    secure-cookie: ${PDW_SECURE_COOKIE:false}
+    idle-timeout: ${PDW_IDLE_TIMEOUT:PT30M}
+    max-session: ${PDW_MAX_SESSION:PT12H}
+  files:
+    # v0.3.0 project attachments: bytes on disk (a Docker volume), metadata in Postgres
+    dir: ${PDW_FILES_DIR:./data/files}
+    max-file: ${PDW_MAX_FILE:20MB}
+    max-project: ${PDW_MAX_PROJECT_FILES:500MB}
+  code:
+    # v0.4.0 Studio code: one bare git clone per project on disk (a Docker volume).
+    # Tokens: GITHUB_TOKEN_<PROJECT_ID> (e.g. GITHUB_TOKEN_PERSONAL_WORKSPACE) or GITHUB_TOKEN, read from the environment only.
+    dir: ${PDW_REPOS_DIR:./data/repos}
+    max-repo: ${PDW_MAX_REPO:300MB}
+    max-file: ${PDW_MAX_CODE_FILE:1MB}
+    # name and email on commits as committer (the person who clicked is the author)
+    git-name: ${PDW_GIT_NAME:NHUTDOAN}
+    git-email: ${PDW_GIT_EMAIL:}
+    # dev only: Vite on another port opens the live-editing socket (comma separated origins)
+    allowed-origins: ${PDW_WS_ORIGINS:}
+    allow-local: ${PDW_GIT_ALLOW_LOCAL:false}
+
+spring:
+  application:
+    name: pdw-api
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/pdw}
+    username: ${DB_USER:pdw}
+    password: ${DB_PASSWORD:pdw}
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+  flyway:
+    locations: classpath:db/migration
+  servlet:
+    multipart:
+      max-file-size: ${PDW_MAX_FILE:20MB}
+      max-request-size: 21MB
+      file-size-threshold: 1MB
+
+server:
+  port: 8080
+  error:
+    include-stacktrace: never
+    include-message: never

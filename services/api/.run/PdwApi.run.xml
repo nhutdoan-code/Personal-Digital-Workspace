@@ -1,0 +1,12 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="PdwApi (dev)" type="Application" factoryName="Application">
+    <envs>
+      <env name="DB_PASSWORD" value="pdw_dev_password" />
+    </envs>
+    <option name="MAIN_CLASS_NAME" value="dev.pdw.api.PdwApiApplication" />
+    <module name="pdw-api" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

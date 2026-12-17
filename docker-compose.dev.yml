@@ -1,0 +1,15 @@
+# Dev only: publishes db, redis, intel on 127.0.0.1 so `mvn spring-boot:run` and `npm run dev`
+# can reach them. Do not use on a server.
+#   docker compose -f docker-compose.yml -f docker-compose.dev.yml up db redis intel
+services:
+  db:
+    ports: ["127.0.0.1:5432:5432"]
+    networks: [internal, devhost]
+  redis:
+    ports: ["127.0.0.1:6379:6379"]
+    networks: [internal, devhost]
+  intel:
+    ports: ["127.0.0.1:8000:8000"]
+    networks: [internal, egress, devhost]
+networks:
+  devhost: {}
